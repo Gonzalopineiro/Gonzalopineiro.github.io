@@ -1,0 +1,1009 @@
+/* ==========================================================================
+   GONZALO PIÑEIRO — PURE OPTICAL-DENSITY ASCII HALFTONE EXHIBITION
+   Zero painted black backgrounds. Warm archival paper (#F4F2EC) throughout.
+   Darkness emerges 100% naturally from ASCII/halftone character coverage
+   (' ·:-=+*xX%#@▒▓'), parting organically via split-flap around every exhibit.
+   ========================================================================== */
+
+:root {
+  --paper: #F4F2EC;
+  --ink: #16221C;
+  --accent: #146B42;
+  --muted: #6E7670;
+  --hairline: rgba(22, 34, 28, 0.16);
+  --pill-bg: rgba(244, 242, 236, 0.88);
+
+  --font-sans: 'JetBrains Mono', 'Menlo', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'JetBrains Mono', 'Menlo', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+#tide-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+main,
+header {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   MINIMAL FLOATING CORNER BAR
+   ========================================================================== */
+.corner-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 24px clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.corner-bar > * {
+  pointer-events: auto;
+}
+
+.index-menu-wrap {
+  position: relative;
+}
+
+.corner-index {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--pill-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.2s ease;
+}
+
+.corner-index:hover,
+.corner-index[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+.index-trigger[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+.index-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 224px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--pill-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.25s ease;
+}
+
+.index-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.index-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.index-link:hover {
+  background: var(--hairline);
+}
+
+.index-link.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.index-num {
+  font-size: 10.5px;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.index-link.is-active .index-num {
+  color: var(--paper);
+  opacity: 0.72;
+}
+
+.index-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.index-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.index-ext:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.index-slash {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.corner-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glyph-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--pill-bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.25s ease;
+}
+
+.glyph-pill:hover,
+.glyph-pill[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill-sep {
+  opacity: 0.4;
+}
+
+.caret {
+  font-size: 9px;
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+}
+
+.style-trigger[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   MINIMAL DEVAULT-STYLE FLOATING STYLE & PALETTE POPOVER
+   ========================================================================== */
+.style-menu-wrap {
+  position: relative;
+}
+
+.style-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 318px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--pill-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.25s ease;
+}
+
+.style-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+
+.popover-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.popover-hint {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.popover-auto-btn {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.popover-auto-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.popover-auto-btn.is-on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.style-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.style-option:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.style-option.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.style-option-preview {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.style-option-name {
+  font-size: 9.5px;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.style-option.is-active .style-option-name {
+  opacity: 0.92;
+}
+
+.popover-divider {
+  height: 1px;
+  background: var(--hairline);
+  margin: 14px 0 12px;
+}
+
+.palette-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.palette-swatch {
+  position: relative;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.palette-swatch:hover {
+  transform: translateY(-1px);
+}
+
+.palette-swatch.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ==========================================================================
+   UNBOXED SPLIT-FLAP TYPOGRAPHY + HERO WAVE DISSOLVE
+   ========================================================================== */
+.sf-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sf-glyph {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: transform 65ms ease, color 120ms ease;
+}
+
+.sf-glyph.is-flipping {
+  color: var(--accent);
+  transform: perspective(180px) rotateX(-24deg);
+}
+
+.sf-glyph.is-flipping::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.34;
+}
+
+.sf-glyph.is-settling {
+  transform: perspective(180px) rotateX(0deg);
+}
+
+/* Per-letter ASCII wave dissolution state for Gonzalo Piñeiro */
+.sf-glyph.is-ascii-morph {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Zero-reflow alternating split-flap tick animations */
+.sf-glyph.is-ascii-tick-a {
+  animation: glyph-wave-flap-a 75ms ease-out;
+}
+
+.sf-glyph.is-ascii-tick-b {
+  animation: glyph-wave-flap-b 75ms ease-out;
+}
+
+@keyframes glyph-wave-flap-a {
+  0% {
+    transform: perspective(220px) rotateX(0deg);
+  }
+  45% {
+    transform: perspective(220px) rotateX(-38deg);
+  }
+  100% {
+    transform: perspective(220px) rotateX(0deg);
+  }
+}
+
+@keyframes glyph-wave-flap-b {
+  0% {
+    transform: perspective(220px) rotateX(0deg);
+  }
+  45% {
+    transform: perspective(220px) rotateX(-38deg);
+  }
+  100% {
+    transform: perspective(220px) rotateX(0deg);
+  }
+}
+
+.sf-glyph.is-ascii-tick-a::after,
+.sf-glyph.is-ascii-tick-b::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+/* ==========================================================================
+   01 / 05 — BRIGHT ARCHIVAL PAPER OPENING (sticky runway for gradual ASCII wave)
+   ========================================================================== */
+.exhibit {
+  min-height: 108vh;
+  padding: clamp(104px, 12vh, 140px) clamp(24px, 6vw, 72px) clamp(110px, 14vh, 160px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.exhibit--opening {
+  min-height: 178vh;
+  padding: 0;
+  display: block;
+  color: var(--ink);
+}
+
+.opening-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: clamp(96px, 11vh, 128px) clamp(24px, 6vw, 72px) 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.opening-inner {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.opening-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.opening-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 8.8vw, 6.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.opening-sub {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(12.5px, 1.4vw, 14px);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.opening-scroll {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  opacity: 0.82;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.opening-scroll:hover {
+  opacity: 1;
+  transform: translateY(3px);
+}
+
+.opening-scroll-ramp {
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  color: var(--accent);
+}
+
+.opening-scroll-label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--muted);
+}
+
+.ebb-void {
+  height: 16vh;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   02–06 — CENTERED MONUMENTAL GALLERY SPECIMENS
+   ========================================================================== */
+.specimen {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.specimen-head {
+  margin-bottom: clamp(24px, 4.5vh, 42px);
+}
+
+.specimen-title {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5.4vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.specimen-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.sculpture-stage {
+  margin: 0 0 clamp(28px, 5vh, 46px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.sculpture-stage--photo {
+  cursor: pointer;
+}
+
+.sculpture-stage--photo .sculpture-canvas {
+  border-radius: 6px;
+}
+
+.photo-controls {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.photo-controls .sculpture-meta {
+  margin-top: 0;
+}
+
+.photo-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.photo-tab {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.photo-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.photo-tab.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.sculpture-stage--quiet {
+  margin-bottom: clamp(22px, 3.8vh, 36px);
+}
+
+.sculpture-canvas {
+  display: block;
+  max-width: 100%;
+  transition: transform 0.25s ease;
+}
+
+.sculpture-stage:active .sculpture-canvas {
+  transform: scale(0.992);
+}
+
+.sculpture-meta {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.bare-specs {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.bare-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  font-family: var(--font-mono);
+  font-size: clamp(12.5px, 1.35vw, 13.5px);
+}
+
+.bare-row dt {
+  color: var(--muted);
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.bare-row dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.row-sep {
+  color: var(--muted);
+  opacity: 0.45;
+}
+
+.note-trigger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.note-trigger:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ==========================================================================
+   MINIMAL ARCHIVAL ENGINEERING NOTES SHEET (ON DEMAND)
+   ========================================================================== */
+.notes-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 14, 12, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.notes-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.notes-sheet {
+  width: 100%;
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px 28px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.26);
+  transform: translateY(10px) scale(0.99);
+  transition: transform 0.22s ease, background-color 0.25s ease;
+}
+
+.notes-backdrop.is-open .notes-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+}
+
+.notes-index {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+.notes-close {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.notes-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notes-title {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.notes-sub {
+  margin: 0 0 22px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.notes-block {
+  padding-top: 16px;
+  margin-bottom: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.notes-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.notes-constraint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.notes-bullets {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.notes-bullets li::marker {
+  color: var(--accent);
+}
+
+.notes-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.notes-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notes-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+}
+
+.notes-ext {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.bare-link,
+.bare-action {
+  color: var(--accent);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.bare-link:hover,
+.bare-action:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.link-arrow {
+  font-size: 0.92em;
+  transition: transform 0.2s ease;
+}
+
+.bare-link:hover .link-arrow {
+  transform: translate(2px, -2px);
+}
+
+.exhibit--shore {
+  min-height: 94vh;
+  padding-bottom: clamp(100px, 14vh, 150px);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 640px) {
+  .corner-bar {
+    padding: 14px 14px;
+  }
+
+  .style-popover {
+    width: min(304px, calc(100vw - 28px));
+    right: 0;
+  }
+
+  .exhibit {
+    padding: 96px 20px 120px;
+  }
+
+  .bare-row {
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 0;
+  }
+
+  .bare-row dd {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sf-glyph.is-flipping,
+  .sf-glyph.is-ascii-tick {
+    animation: none;
+    transform: none;
+  }
+}

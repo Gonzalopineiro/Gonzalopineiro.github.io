@@ -1,66 +1,356 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" 
-    integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="style.css">
-    <title>Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gonzalo Piñeiro — Information Systems Engineer · Applied AI</title>
+  <meta
+    name="description"
+    content="Gonzalo Piñeiro — Information Systems Engineer. Software Engineering, Applied AI, GPU physics (FilmSim), and MCP systems."
+  />
+  <meta name="theme-color" content="#F4F2EC" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gonzalopineiro.github.io/" />
+  <meta property="og:title" content="Gonzalo Piñeiro — Information Systems Engineer" />
+  <meta
+    property="og:description"
+    content="Software Engineering · Applied AI · FilmSim (WebGPU) & MCP Engine."
+  />
+  <meta property="og:image" content="https://gonzalopineiro.github.io/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gonzalo Piñeiro — Information Systems Engineer" />
+  <meta
+    name="twitter:description"
+    content="Software Engineering · Applied AI · FilmSim (WebGPU) & MCP Engine."
+  />
+  <meta name="twitter:image" content="https://gonzalopineiro.github.io/og-card.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <nav>
+  <!-- Full-viewport optical-density ASCII halftone + split-flap canvas -->
+  <canvas id="tide-canvas" aria-hidden="true"></canvas>
 
-    </nav>
-    <!-- Inicio -->
-    <section id="inicio" class="inicio">
-        <div class="contenedor-banner">
-            <div class="contenido-img">
-                <img src="Foto.jpeg" alt="">
-            </div>
-            <h1>Gonzalo Pineiro</h1>
-            <h2>Ingeniería En Sistemas <a href="https://www.uns.edu.ar">UNS</a></h2>
-            <div class="redes">
-                <a href="https://www.instagram.com/gonza_pineiro/"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://twitter.com/PiniSoyio"><i class="fa-brands fa-twitter"></i></a>
-                <a href="https://github.com/Gonzalopineiro"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/gonzalo-piñeiro-2016b2206/"><i class="fa-brands fa-linkedin-in"></i></a>
-            </div>
+  <!-- Minimal floating corner header -->
+  <header class="corner-bar" id="corner-bar">
+    <div class="index-menu-wrap" id="index-menu-wrap">
+      <button
+        type="button"
+        class="corner-index index-trigger"
+        id="index-trigger"
+        aria-expanded="false"
+        aria-controls="index-popover"
+        title="Saltar a cualquier sección o abrir CV"
+      >
+        <span class="sf-text" id="nav-section-num" data-sf="01" data-sf-mode="digits">01</span><span class="index-slash">/04</span>
+        <span class="caret" aria-hidden="true">▾</span>
+      </button>
+
+      <nav class="index-popover" id="index-popover" aria-label="Índice rápido" aria-hidden="true">
+        <div class="popover-head">
+          <span class="popover-title">INDEX</span>
+          <span class="popover-hint">JUMP TO</span>
         </div>
+        <div class="index-list">
+          <a href="#opening" class="index-link is-active" data-index-link="01">
+            <span class="index-num">01</span><span>Opening</span>
+          </a>
+          <a href="#filmsim" class="index-link" data-index-link="02">
+            <span class="index-num">02</span><span>FilmSim</span>
+          </a>
+          <a href="#mcp" class="index-link" data-index-link="03">
+            <span class="index-num">03</span><span>MCP Engine</span>
+          </a>
+          <a href="#contact" class="index-link" data-index-link="04">
+            <span class="index-num">04</span><span>Contact</span>
+          </a>
+        </div>
+        <div class="popover-divider"></div>
+        <div class="index-quick">
+          <a href="./Gonzalo_Pineiro_CV.pdf" target="_blank" rel="noreferrer" class="index-ext">
+            <span>CV.pdf</span><span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://github.com/Gonzalopineiro" target="_blank" rel="noreferrer" class="index-ext">
+            <span>GitHub</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="corner-right">
+      <div class="style-menu-wrap" id="style-menu-wrap">
+        <button
+          type="button"
+          class="glyph-pill style-trigger"
+          id="style-trigger"
+          aria-expanded="false"
+          aria-controls="style-popover"
+          title="Cambiar estilo ASCII y paleta (atajo: [ y ])"
+        >
+          <span>STYLE</span>
+          <span class="pill-sep" aria-hidden="true">·</span>
+          <span class="sf-text" id="active-style-label" data-sf="CLASSIC" data-sf-mode="alpha">CLASSIC</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="style-popover" id="style-popover" role="dialog" aria-label="Selector de estilo ASCII" aria-hidden="true">
+          <div class="popover-head">
+            <span class="popover-title">STYLE</span>
+            <button
+              type="button"
+              class="popover-auto-btn is-on"
+              id="auto-style-toggle"
+              aria-pressed="true"
+              title="Randomizar estilo automáticamente con cada pasada"
+            >
+              AUTO: ON
+            </button>
+          </div>
+          <div class="style-grid" id="style-grid">
+            <!-- Populated from js/presets.js -->
+          </div>
+          <div class="popover-divider"></div>
+          <div class="popover-head">
+            <span class="popover-title">PALETTE</span>
+            <span class="popover-hint" id="active-palette-name">PAPER</span>
+          </div>
+          <div class="palette-row" id="palette-row">
+            <!-- Populated from js/presets.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 01 / 05 — BRIGHT ARCHIVAL PAPER OPENING (sticky runway: rising wave dissolves Gonzalo Piñeiro) -->
+    <section class="exhibit exhibit--opening" id="opening" data-section="01">
+      <div class="opening-sticky">
+        <div class="opening-inner">
+          <p class="opening-kicker">
+            <span class="sf-text" id="hero-kicker" data-sf="Information Systems Engineer · Bahía Blanca, AR" data-sf-mode="alnum" data-sf-case="preserve" data-hero-dissolve="true">Information Systems Engineer · Bahía Blanca, AR</span>
+          </p>
+
+          <h1 class="opening-title" aria-label="Gonzalo Piñeiro">
+            <span class="sf-text" id="hero-line-1" data-sf="Gonzalo" data-sf-mode="alpha" data-sf-case="preserve" data-hero-dissolve="true">Gonzalo</span>
+            <span class="sf-text" id="hero-line-2" data-sf="Piñeiro" data-sf-mode="alpha" data-sf-case="preserve" data-hero-dissolve="true">Piñeiro</span>
+          </h1>
+
+          <p class="opening-sub">
+            <span class="sf-text" id="hero-sub" data-sf="Software Engineering · Applied AI" data-sf-mode="alnum" data-sf-case="preserve" data-hero-dissolve="true">Software Engineering · Applied AI</span>
+          </p>
+        </div>
+
+        <a href="#filmsim" class="opening-scroll" id="opening-scroll" aria-label="Deslizar para explorar obras">
+          <span class="opening-scroll-ramp" id="scroll-ramp-stream">· : = X # @ ▒ ▓</span>
+          <span class="opening-scroll-label">SCROLL</span>
+        </a>
+      </div>
     </section>
 
-    <!--
-        Aprendizaje
-    -->
+    <!-- SHORT BREATHING WAVE MOMENT -->
+    <div class="ebb-void" aria-hidden="true"></div>
 
-    <section class="learning" id="learning">
-        <div class="Tecnologias">
-            <h1>Tecnologías</h1>
-            <div class="logos">
-                <div class="java">
-                    <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" alt="">
-                    <h3>Java</h3>
-                </div>
-                <div class="html">
-                    <img src="https://cdn.cdnlogo.com/logos/h/84/html.svg" alt="">
-                    <h3>Html</h3>
-                </div>
-                <div class="css">
-                    <img src="https://seeklogo.com/images/C/css-3-logo-023C1A7171-seeklogo.com.png" alt="">
-                    <h3>Css</h3>
-                </div>
-                <div class="js">
-                    <img src="https://logodownload.org/wp-content/uploads/2022/04/javascript-logo-1.png" alt="">
-                    <h3>Js</h3>
-                </div>
-            </div>
+    <!-- 02 / 05 — FILMSIM -->
+    <section class="exhibit" id="filmsim" data-section="02">
+      <div class="specimen">
+        <div class="specimen-head">
+          <h2 class="specimen-title">
+            <span class="sf-text" data-sf="FilmSim" data-sf-mode="alpha" data-sf-case="preserve" data-sf-onview="true">FilmSim</span>
+          </h2>
+          <p class="specimen-sub">
+            <span class="sf-text" data-sf="02 · Optical film physics · WebGPU & Metal" data-sf-mode="alnum" data-sf-case="preserve" data-sf-onview="true">02 · Optical film physics · WebGPU &amp; Metal</span>
+          </p>
         </div>
+
+        <figure
+          class="sculpture-stage sculpture-stage--photo"
+          data-photos="./images/filmsim-studio.jpg|STUDIO V3,./images/filmsim-rolls.jpg|35MM ROLLS"
+        >
+          <canvas class="sculpture-canvas" aria-label="Capturas de FilmSim que se construyen píxel a píxel desde ASCII"></canvas>
+          <div class="photo-controls">
+            <figcaption class="sculpture-meta">ASCII SPECIMEN · SCROLL TO BUILD</figcaption>
+            <div class="photo-tabs" aria-label="Cambiar captura de FilmSim"></div>
+          </div>
+        </figure>
+
+        <dl class="bare-specs">
+          <div class="bare-row">
+            <dt>Medium</dt>
+            <dd>Silver-halide crystals, zero LUTs</dd>
+          </div>
+          <div class="bare-row">
+            <dt>Speed</dt>
+            <dd>&lt; 50 ms live darkroom</dd>
+          </div>
+          <div class="bare-row">
+            <dt>Visit</dt>
+            <dd class="row-actions">
+              <button type="button" class="note-trigger" data-note="filmsim">Notes +</button>
+              <span class="row-sep" aria-hidden="true">·</span>
+              <a href="https://film-sim-web.vercel.app" target="_blank" rel="noreferrer" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="film-sim-web.vercel.app" data-sf-mode="alnum" data-sf-case="preserve">film-sim-web.vercel.app</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
     </section>
-    
 
+    <!-- 03 / 05 — MCP ENGINE -->
+    <section class="exhibit" id="mcp" data-section="03">
+      <div class="specimen">
+        <div class="specimen-head">
+          <h2 class="specimen-title">
+            <span class="sf-text" data-sf="MCP Engine" data-sf-mode="alnum" data-sf-case="preserve" data-sf-onview="true">MCP Engine</span>
+          </h2>
+          <p class="specimen-sub">
+            <span class="sf-text" data-sf="03 · Streamable HTTP MCP · Claude Code" data-sf-mode="alnum" data-sf-case="preserve" data-sf-onview="true">03 · Streamable HTTP MCP · Claude Code</span>
+          </p>
+        </div>
 
+        <figure class="sculpture-stage" data-sculpture="lattice">
+          <canvas class="sculpture-canvas" aria-label="Superficie paramétrica 3D en ASCII representando MCP Engine"></canvas>
+          <figcaption class="sculpture-meta">MESH 30×30 · DEPTH SHADED · CLICK TO PING</figcaption>
+        </figure>
+
+        <dl class="bare-specs">
+          <div class="bare-row">
+            <dt>Craft</dt>
+            <dd>Live /demo agents · TiendaNube &amp; Fudo</dd>
+          </div>
+          <div class="bare-row">
+            <dt>Stack</dt>
+            <dd>TypeScript · MCP SDK · Node.js</dd>
+          </div>
+          <div class="bare-row">
+            <dt>Code</dt>
+            <dd class="row-actions">
+              <button type="button" class="note-trigger" data-note="mcp">Notes +</button>
+              <span class="row-sep" aria-hidden="true">·</span>
+              <a href="https://github.com/Gonzalopineiro" target="_blank" rel="noreferrer" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="github.com/Gonzalopineiro" data-sf-mode="alnum" data-sf-case="preserve">github.com/Gonzalopineiro</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 04 / 04 — CONTACT FINALE -->
+    <section class="exhibit exhibit--shore" id="contact" data-section="04">
+      <div class="specimen">
+        <div class="specimen-head">
+          <h2 class="specimen-title">
+            <span class="sf-text" data-sf="Contact" data-sf-mode="alpha" data-sf-case="preserve" data-sf-onview="true">Contact</span>
+          </h2>
+          <p class="specimen-sub">
+            <span class="sf-text" data-sf="04 · Bahía Blanca, AR · Information Systems" data-sf-mode="alnum" data-sf-case="preserve" data-sf-onview="true">04 · Bahía Blanca, AR · Information Systems</span>
+          </p>
+        </div>
+
+        <figure class="sculpture-stage sculpture-stage--quiet" data-sculpture="harmonic">
+          <canvas class="sculpture-canvas" aria-label="Estudio armónico interactivo en ASCII sobre el papel"></canvas>
+        </figure>
+
+        <dl class="bare-specs">
+          <div class="bare-row">
+            <dt>Email</dt>
+            <dd class="row-actions">
+              <button
+                type="button"
+                class="note-trigger"
+                id="copy-email-btn"
+                data-email="gonzalopineiro.uni@gmail.com"
+                title="Copiar email al portapapeles"
+              >
+                <span class="sf-text" id="copy-email-label" data-sf="COPY" data-sf-mode="alpha">COPY</span>
+              </button>
+              <span class="row-sep" aria-hidden="true">·</span>
+              <a href="mailto:gonzalopineiro.uni@gmail.com" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="gonzalopineiro.uni@gmail.com" data-sf-mode="alnum" data-sf-case="preserve">gonzalopineiro.uni@gmail.com</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+          <div class="bare-row">
+            <dt>Resume</dt>
+            <dd>
+              <a href="./Gonzalo_Pineiro_CV.pdf" target="_blank" rel="noreferrer" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="Gonzalo_Pineiro_CV.pdf" data-sf-mode="alnum" data-sf-case="preserve">Gonzalo_Pineiro_CV.pdf</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+          <div class="bare-row">
+            <dt>GitHub</dt>
+            <dd>
+              <a href="https://github.com/Gonzalopineiro" target="_blank" rel="noreferrer" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="github.com/Gonzalopineiro" data-sf-mode="alnum" data-sf-case="preserve">github.com/Gonzalopineiro</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+          <div class="bare-row">
+            <dt>LinkedIn</dt>
+            <dd>
+              <a href="https://www.linkedin.com/in/gonzapineiro/" target="_blank" rel="noreferrer" class="bare-link" data-sf-hover="true">
+                <span class="sf-text" data-sf="linkedin.com/in/gonzapineiro" data-sf-mode="alnum" data-sf-case="preserve">linkedin.com/in/gonzapineiro</span>
+                <span class="link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
+          <div class="bare-row">
+            <dt>Top</dt>
+            <dd>
+              <button type="button" class="bare-action" id="refill-tide-btn">
+                ↑ Back to top
+              </button>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Archival Engineering Notes Sheet (on demand via Notes +) -->
+  <div class="notes-backdrop" id="notes-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="notes-title">
+    <div class="notes-sheet">
+      <div class="notes-head">
+        <span class="notes-index" id="notes-index">02/04</span>
+        <button type="button" class="notes-close" id="notes-close" aria-label="Cerrar nota técnica">ESC ✕</button>
+      </div>
+      <h3 class="notes-title" id="notes-title"></h3>
+      <p class="notes-sub" id="notes-sub"></p>
+
+      <div class="notes-block">
+        <span class="notes-label">THE CONSTRAINT</span>
+        <p class="notes-constraint" id="notes-constraint"></p>
+      </div>
+
+      <div class="notes-block">
+        <span class="notes-label">ENGINEERING NOTES</span>
+        <ul class="notes-bullets" id="notes-bullets"></ul>
+      </div>
+
+      <div class="notes-foot">
+        <div class="notes-stack" id="notes-stack"></div>
+        <a href="#" target="_blank" rel="noreferrer" class="bare-link notes-ext" id="notes-link">
+          <span id="notes-link-label">Open</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
