@@ -4,7 +4,7 @@
 
 export const PROJECT_NOTES = {
   filmsim: {
-    index: '02/04',
+    index: '02/05',
     title: 'FilmSim',
     subtitle: 'Physics-based 35mm film emulation · Apple Metal & WebGPU',
     constraint:
@@ -17,8 +17,22 @@ export const PROJECT_NOTES = {
     stack: ['WebGPU', 'WGSL', 'Apple Metal', 'Python', 'JavaScript', 'Color Science'],
     link: { label: 'Open film-sim-web.vercel.app', url: 'https://film-sim-web.vercel.app' },
   },
+  respondm: {
+    index: '03/05',
+    title: 'ResponDM',
+    subtitle: 'Multi-tenant LLM-agent platform · Production SaaS',
+    constraint:
+      'Run reliable autonomous sales/support agents across Instagram, WhatsApp, and Messenger for real SMBs without duplicate replies, tool-call leaks, or broken human handoffs.',
+    bullets: [
+      'Scaled from n8n prototypes to 8 live businesses (6 paying): 4,463 conversations and 59,250 messages processed with 87.5% autonomous resolution.',
+      'Cut Instagram reply times from ~4 hours to ~1 minute (saving 45–60 min/day per business) using a NestJS/Prisma/Postgres control plane and FastAPI/Redis Streams/pgvector RAG data plane.',
+      'Shipped live self-hosted integrations with TiendaNube, Fudo, and Meta Business APIs plus deterministic human-takeover locks to eliminate double replies.',
+    ],
+    stack: ['TypeScript', 'NestJS', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis Streams', 'Claude API', 'OpenRouter'],
+    link: { label: 'Visit respondm.app', url: 'https://respondm.app' },
+  },
   mcp: {
-    index: '03/04',
+    index: '04/05',
     title: 'MCP Engine',
     subtitle: 'Streamable HTTP MCP servers · Live /demo/<slug> provisioning',
     constraint:
